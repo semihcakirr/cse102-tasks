@@ -158,7 +158,7 @@ int main()
     int lower, upper;
     printf("Enter A and B values: ");
     scanf("%d %d", &lower, &upper);
-    while (lower < 50 || upper > 200) /* Loop for invalid intervals. */
+    while (lower < 50 || upper > 200 || lower > upper) /* Loop for invalid intervals. */
     {
         printf("Please enter a valid interval! The A value must be minimum 50 and B value must not exceed 200!\n"); /* Printing error message. */
         printf("Enter A and B values: ");
@@ -182,6 +182,11 @@ int main()
             scanf("%d", &new_number);
             if (new_number == -1 || index >= MAX_SIZE - 1)
                 break;
+            if (new_number < 0 || new_number >= MAX_SIZE) /* calculate_mode uses the numbers as array indexes. */
+            {
+                printf("Please enter a number between 0 and %d.\n", MAX_SIZE - 1);
+                continue;
+            }
             number_array[index++] = new_number;
             counter++;
         }

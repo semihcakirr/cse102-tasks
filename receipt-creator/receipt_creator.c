@@ -11,8 +11,14 @@ void show_menu()
     // Open the "menu.txt" file in read mode and get a pointer to it.
     FILE *menu_file = fopen("menu.txt", "r");
 
-    // Define a character variable to hold the current character read from the file.
-    char c;
+    if (menu_file == NULL)
+    {
+        printf("Error: Unable to open menu.txt.\n");
+        exit(1);
+    }
+
+    // Holds the current character read from the file (int, because EOF does not fit in a char).
+    int c;
 
     // Loop through the file until the end of file (EOF) is reached.
     while ((c = fgetc(menu_file)) != EOF)

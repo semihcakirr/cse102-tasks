@@ -61,6 +61,7 @@ int main()
     if (file == NULL)
     {
         printf("Error opening file.\n");
+        return 1;
     }
     // Declare an array to store the frequency of each letter in the alphabet.
     int count[ALPHABET_SIZE] = {0};

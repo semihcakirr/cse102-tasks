@@ -23,9 +23,14 @@ typedef struct
 void init_game(Forest *forest, Botanist *botanist)
 {
     int i, j;
-    char semicolumn;
     char c;
     FILE *file = fopen("init.txt", "r");
+
+    if (file == NULL)
+    {
+        printf("Could not open init.txt.\n");
+        exit(1);
+    }
 
     /* Read forest dimensions and botanist information */
     fscanf(file, "%d,%d", &forest->height, &forest->width);
