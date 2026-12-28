@@ -1,3 +1,9 @@
-A  program  that  reads  a text  file  and  counts  the  occurrences  of  each  letter  in  the  English alphabet (case-insensitive).
-The program should use loops and pointer arguments to process the text file, and an array to store the counts.
-Implement a function to handle letter case conversion and print the results in a tabular format.
+# Letter Frequency
+
+Reads a text file and counts each letter of the English alphabet. Upper and lower case letters are counted together.
+
+```sh
+../bin/letter_frequency
+```
+
+Enter a file name when asked. You can use `sample.txt`.
